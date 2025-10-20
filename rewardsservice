@@ -1,0 +1,22 @@
+public class RewardsService {
+    // Basic rule: 1 point per $1 spent, 100 points = $1 discount
+    private static final int POINTS_PER_DOLLAR = 1;
+    private static final int POINTS_PER_DISCOUNT_DOLLAR = 100;
+
+    public static int calculateEarnedPoints(double purchaseAmount) {
+        return (int) Math.floor(purchaseAmount) * POINTS_PER_DOLLAR;
+    }
+
+    public static double calculateDiscount(int pointsToRedeem) {
+        return (pointsToRedeem / (double) POINTS_PER_DISCOUNT_DOLLAR);
+    }
+
+    public static int getPointsPerDollar() {
+        return POINTS_PER_DOLLAR;
+    }
+
+    public static int getPointsPerDiscountDollar() {
+        return POINTS_PER_DISCOUNT_DOLLAR;
+    }
+}
+
